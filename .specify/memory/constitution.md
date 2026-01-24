@@ -1,55 +1,91 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 → 1.0.0 (initial creation)
+- Modified principles: None (new constitution)
+- Added sections: All sections (initial creation)
+- Removed sections: None
+- Templates requiring updates:
+  - .specify/templates/plan-template.md ⚠ checked, no changes needed
+  - .specify/templates/spec-template.md ⚠ checked, no changes needed
+  - .specify/templates/tasks-template.md ⚠ checked, no changes needed
+  - .claude/commands/*.md ⚠ checked, no changes needed
+- Follow-up TODOs: None
+-->
+
+# Todo Full-Stack Web Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Security
+Ensure user data is protected; authentication and authorization must be robust.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Accuracy
+API endpoints must correctly handle CRUD operations and reflect user-specific data.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Clarity
+Code and architecture must be understandable for reviewers and maintainers.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Reproducibility
+Application behavior must be consistent across environments.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Responsiveness
+Frontend UI must adapt to all screen sizes and provide smooth user experience.
 
-### [PRINCIPLE_6_NAME]
+### API Design
+RESTful endpoints must follow the defined methods and routes with proper error handling.
 
+## Key Standards
 
-[PRINCIPLE__DESCRIPTION]
+### Authentication
+Implement signup/signin using Better Auth and JWT tokens with proper token verification for all protected API routes.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Database
+All user and task data must persist correctly in Neon Serverless PostgreSQL with proper schema design.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Frontend
+Built with Next.js 16+ (App Router), fully responsive with intuitive user interface and proper state management.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Backend
+Python FastAPI with SQLModel ORM integration for clean, efficient API development.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Error Handling
+API and frontend must gracefully handle invalid requests or server errors with appropriate messaging.
+
+## Constraints
+
+### Tech Stack
+Technology stack strictly limited to: Next.js 16+, FastAPI, SQLModel, Neon PostgreSQL, Better Auth.
+
+### Feature Coverage
+All 5 basic level features must be implemented with full functionality.
+
+### JWT Token Handling
+JWT token expiration must be properly handled and tested with refresh mechanisms where appropriate.
+
+### Frontend-Backend Integration
+Frontend must use Authorization header for all protected API requests with proper token management.
+
+## Success Criteria
+
+### User Authentication
+Users can signup/signin and only access their own tasks with proper role-based access controls.
+
+### API Functionality
+CRUD API endpoints function correctly and securely with proper validation and error handling.
+
+### Token Verification
+JWT token verification works seamlessly between frontend and backend with proper security measures.
+
+### User Experience
+Frontend UI is responsive and intuitive with smooth navigation and proper loading states.
+
+### Data Persistence
+Data persists reliably in the Neon PostgreSQL database with proper backup and recovery considerations.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution serves as the authoritative guide for all development decisions in the Todo Full-Stack Web Application project. All team members must adhere to these principles and standards. Any proposed changes to these principles must undergo a formal review process with documented justification.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Amendments to this constitution require approval from project leadership and must include a migration plan for existing code.
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-21 | **Last Amended**: 2026-01-21

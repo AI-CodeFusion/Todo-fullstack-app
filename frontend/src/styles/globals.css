@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      transparent
+    )
+    rgb(var(--background-end-rgb));
+}
+
+/* Additional responsive styles */
+@media (min-width: 640px) {
+  /* Tablet styles */
+  .container {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Medium screen styles */
+  .container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Desktop styles */
+  .container {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  /* Large desktop styles */
+  .container {
+    max-width: 1280px;
+  }
+}
+
+/* Enhance touch targets for mobile */
+@media (max-width: 768px) {
+  button, input, textarea, select {
+    min-height: 44px; /* Minimum touch target size recommended by Apple and Google */
+    min-width: 44px;
+  }
+}

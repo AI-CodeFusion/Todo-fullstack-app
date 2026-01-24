@@ -1,0 +1,29 @@
+[tool.ruff]
+line-length = 88
+extend-ignore = [
+    "E501",  # Line too long (handled by black)
+]
+
+[tool.ruff.lint]
+select = [
+    "F",    # Pyflakes
+    "E",    # Pycodestyle Error
+    "W",    # Pycodestyle Warning
+    "I",    # isort
+    "C",    # flake8-comprehensions
+    "B",    # flake8-bugbear
+]
+extend-ignore = [
+    "PLR",  # Design related pylint codes
+]
+
+[tool.black]
+line-length = 88
+skip-string-normalization = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+asyncio_mode = "auto"
